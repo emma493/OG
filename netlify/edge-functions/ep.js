@@ -7,7 +7,7 @@
 // themselves — no version param needed.
 //
 // Humans get a plain white page showing "Opening..." that redirects to
-// gerbonmovies.com/?from=epN after ~1 second. Clicks are counted in the
+// gerbonmovies.site/?from=epN after ~1 second. Clicks are counted in the
 // background so the redirect stays instant. No login anywhere.
 
 // Crawler-specific tokens ONLY. Generic app names (tiktok, snapchat, pinterest,
@@ -21,7 +21,7 @@ const EP_SLUG_RE = /^ep\d{1,6}$/;
 
 const EP_TITLE = "Hot Video \uD83D\uDC8B";
 const EP_DESC = "Click to watch now";
-const MAIN_SITE = "https://gerbonmovies.com";
+const MAIN_SITE = "https://gerbonmovies.site";
 
 const PROJECT_ID = "og-tag";
 // Public browser key (same as the publisher bundle). Rules-gated, not secret.
@@ -267,7 +267,7 @@ function buildHumanHtml(dest) {
     '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<meta name="robots" content="noindex, nofollow">' +
-    '<meta http-equiv="refresh" content="0.001;url=' + d + '">' +
+    '<meta http-equiv="refresh" content="1;url=' + d + '">' +
     "<title>Opening...</title>" +
     "<style>html,body{margin:0;padding:0;background:#fff;height:100%}" +
     "body{display:flex;align-items:center;justify-content:center;" +
@@ -275,7 +275,7 @@ function buildHumanHtml(dest) {
     "p{color:#999;font-size:14px;margin:0}</style>" +
     "</head><body><p>Opening...</p>" +
     '<p style="display:none"><a href="' + d + '">Continue</a></p>' +
-    "<script>setTimeout(function(){location.replace(" + JSON.stringify(dest) + ")},1)</script>" +
+    "<script>setTimeout(function(){location.replace(" + JSON.stringify(dest) + ")},1000)</script>" +
     "</body></html>"
   );
 }
