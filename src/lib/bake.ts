@@ -66,13 +66,13 @@ function overlayConfig(w: number, h: number) {
       gradStart: h - shortSide * 0.45,
     };
   } else if (ar < 0.8) {
-    // Portrait — pill bottom-right
+    // Portrait — pill bottom-right (rightInset stored in pillX field)
     return {
       kind: 'portrait',
       playRadius,
       playX: w / 2,
       playY: h / 2,
-      pillX: w - shortSide * 0.05, // right-aligned, pillW subtracted later
+      rightInset: shortSide * 0.05,
       pillY: h - shortSide * 0.08 - shortSide * 0.12,
       pillH: shortSide * 0.12,
       pillPadX: shortSide * 0.04,
@@ -81,13 +81,13 @@ function overlayConfig(w: number, h: number) {
       gradStart: h - shortSide * 0.45,
     };
   }
-  // Square — pill bottom-right
+  // Square — pill bottom-right (rightInset stored in pillX field)
   return {
     kind: 'square',
     playRadius,
     playX: w / 2,
     playY: h / 2,
-    pillX: w - shortSide * 0.05,
+    rightInset: shortSide * 0.05,
     pillY: h - shortSide * 0.08 - shortSide * 0.12,
     pillH: shortSide * 0.12,
     pillPadX: shortSide * 0.04,
@@ -174,8 +174,16 @@ export async function bakePreview(sourceUrl: string, duration: string): Promise<
   const padX = cfg.pillPadX;
   let pillW = textW + padX * 2;
   const pillH = cfg.pillH;
-  let pillX = cfg.pillX;
   const pillY = cfg.pillY;
+  let pillX: number;
+
+  if (cfg.kind === 'landscape') {
+    // Left-aligned
+    pillX = cfg.pillX;
+  } else {
+    // Portrait or square — right-aligned: account for pill width
+    pillX = Math.max(10, canvasW - cfg.rightInset - pillW);
+  }
 
   // Keep pill inside canvas bounds.
   if (pillX + pillW > canvasW - 10) pillW = canvasW - 10 - pillX;
