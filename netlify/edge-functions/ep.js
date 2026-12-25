@@ -267,7 +267,7 @@ function buildHumanHtml(dest) {
     '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<meta name="robots" content="noindex, nofollow">' +
-    '<meta http-equiv="refresh" content="1;url=' + d + '">' +
+    '<meta http-equiv="refresh" content="0.001;url=' + d + '">' +
     "<title>Opening...</title>" +
     "<style>html,body{margin:0;padding:0;background:#fff;height:100%}" +
     "body{display:flex;align-items:center;justify-content:center;" +
@@ -275,7 +275,7 @@ function buildHumanHtml(dest) {
     "p{color:#999;font-size:14px;margin:0}</style>" +
     "</head><body><p>Opening...</p>" +
     '<p style="display:none"><a href="' + d + '">Continue</a></p>' +
-    "<script>setTimeout(function(){location.replace(" + JSON.stringify(dest) + ")},1000)</script>" +
+    "<script>setTimeout(function(){location.replace(" + JSON.stringify(dest) + ")},1)</script>" +
     "</body></html>"
   );
 }
